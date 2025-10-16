@@ -1,0 +1,184 @@
+---
+title: "Assignment_7_Sobchenko_Mariia"
+author: Mariia Sobchenko
+format:
+  html: default
+  pdf:
+    engine: typst
+editor: visual
+---
+
+# Обраний датасет - Number of registered marriages from Ukrstat
+
+Датасет показує кількість зареєстрованих шлюбів в Україні по регіонах, вікових групах, статі та іншій класифікації. Дані зібрані з 1981 по 2001 роки.
+
+**Метою ого аналізу стало дослідження зміни кількості реєстрацій шлюбів з 2000 по 2020 роки.**
+
+## **1.Завантажуємо необхідні нам пакети**
+
+```{r}
+#| include: false
+if (!requireNamespace("pacman")) install.packages("pacman")
+
+pacman::p_load(
+  sf, 
+  tidyverse, 
+  rnaturalearth, 
+  rnaturalearthdata,
+  geometry
+)
+
+library(sf)
+library(dplyr)
+library(tidyverse)
+library(rnaturalearth)
+library(rnaturalearthdata)
+library(geometry)
+library(ggplot2)
+
+if (!requireNamespace("remotes")) install.packages("remotes")
+remotes::install_github("ropensci/rnaturalearthhires")
+
+library(rnaturalearthhires)
+```
+
+## 2. Досліджуємо дані
+
+```{r}
+#| echo: false
+data <- read_csv("C:/Users/msobc/OneDrive/Документи/KSE_study/R for DS/Assignments/Ass_7/333.csv")
+
+glimpse(data)
+#colnames(data)
+#summary(data)
+head(data)
+```
+
+## 3. Використовуємо ukraine_sf
+
+```{r}
+#| include: false
+ukraine_sf <- ne_states(country = "Ukraine", returnclass = "sf")
+
+ukraine_sf
+```
+
+## 4. Впорядковуємо дані для мапи
+
+```{r}
+#| echo: false
+name_map <- c(
+  "Vinnytska" = "Vinnytsya",
+  "Volynska" = "Volyn",
+  "Dnipropetrovska" = "Dnipropetrovs'k",
+  "Donetska" = "Donets'k",
+  "Zhytomyrska" = "Zhytomyr",
+  "Zakarpatska" = "Transcarpathia",
+  "Zaporizka" = "Zaporizhzhya",
+  "Ivano-Frankivska" = "Ivano-Frankivs'k",
+  "Kyivska" = "Kiev",
+  "Kirovohradska" = "Kirovohrad",
+  "Luhanska" = "Luhans'k",
+  "Lvivska" = "L'viv",
+  "Mykolaivska" = "Mykolayiv",
+  "Odeska" = "Odessa",
+  "Poltavska" = "Poltava",
+  "Rivnenska" = "Rivne",
+  "Sumska" = "Sumy",
+  "Ternopilska" = "Ternopil'",
+  "Kharkivska" = "Kharkiv",
+  "Khersonska" = "Kherson",
+  "Khmelnytska" = "Khmel'nyts'kyy",
+  "Cherkaska" = "Cherkasy",
+  "Chernihivska" = "Chernihiv",
+  "Chernivetska" = "Chernivtsi",
+  "Kyiv" = "Kiev City"
+) # Увідповіднюємо назви областей та Києва
+
+# Фільтруємо і впорядковуємо дані за 2000
+marriages_2000 <- data %>%
+  filter(Indicator == "Number of registered marriages",
+         `Terrain type` == "Total") %>%   
+  group_by(Region) %>%
+  summarise(marriages_2000 = sum(`2000`, na.rm = TRUE)) %>%
+  mutate(name = recode(Region, !!!name_map))
+
+# Об'єднуємо з геоданими
+ukraine_joined <- ukraine_sf %>%
+  left_join(marriages_2000, by = "name")
+
+# Будуємо карту
+ggplot(ukraine_joined) +
+  geom_sf(aes(fill = marriages_2000), color = "white") +
+  scale_fill_viridis_c(option = "plasma", na.value = "grey90") +
+  coord_sf(crs = 4326) +
+  labs(title = "Number of Registered Marriages in Ukraine (2000)",
+       subtitle = "By region", fill = "Marriages",
+       caption = "Source: Ukrstat") +
+  theme_void() +
+  theme(plot.title = element_text(size = 16, face = "bold"),
+        plot.subtitle = element_text(size = 12),
+        legend.position = "right")
+
+# Фільтруємо і впорядковуємо дані за 2020
+marriages_2020 <- data %>%
+  filter(Indicator == "Number of registered marriages",
+         `Terrain type` == "Total") %>%
+  group_by(Region) %>%
+  summarise(marriages_2020 = sum(`2020`, na.rm = TRUE)) %>%  # або sum(X2020, na.rm = TRUE)
+  mutate(name = recode(Region, !!!name_map))
+
+# Об'єднуємо з геоданими
+ukraine_joined_2020 <- ukraine_sf %>%
+  left_join(marriages_2020, by = "name")
+
+# Будуємо карту
+ggplot(ukraine_joined_2020) +
+  geom_sf(aes(fill = marriages_2020), color = "white") +
+  scale_fill_viridis_c(option = "plasma", na.value = "grey90") +
+  coord_sf(crs = 4326) +
+  labs(
+    title = "Number of Registered Marriages in Ukraine (2020)",
+    subtitle = "By region",
+    fill = "Marriages",
+    caption = "Source: Ukrstat"
+  ) +
+  theme_void() +
+  theme(
+    plot.title = element_text(size = 16, face = "bold"),
+    plot.subtitle = element_text(size = 12),
+    legend.position = "right"
+  )
+
+```
+
+Але для ефективного аналізу нам потрібно щоб межі оцінювання були однаковими.\
+Тому я переробила код, щоб цифри відповідали однаковим кольорам.
+
+```{r}
+#| echo: false
+# Знаходимо спільний діапазон
+common_min <- min(c(marriages_2000$marriages_2000, marriages_2020$marriages_2020), na.rm = TRUE)
+common_max <- max(c(marriages_2000$marriages_2000, marriages_2020$marriages_2020), na.rm = TRUE)
+
+# Карта 2000
+p1 <- ggplot(ukraine_joined) +
+  geom_sf(aes(fill = marriages_2000), color = "white") +
+  scale_fill_viridis_c(option = "plasma", na.value = "grey90", limits = c(common_min, common_max)) +
+  labs(title = "Marriages in Ukraine (2000)", fill = "Marriages") +
+  theme_void()
+p1
+
+# Карта 2020
+p2 <- ggplot(ukraine_joined_2020) +
+  geom_sf(aes(fill = marriages_2020), color = "white") +
+  scale_fill_viridis_c(option = "plasma", na.value = "grey90", limits = c(common_min, common_max)) +
+  labs(title = "Marriages in Ukraine (2020)", subtitle = "By region", fill = "Marriages") +
+  theme_void()
+
+p2
+```
+
+## Висновок:
+
+Кількість реєстрації шлюбів дуже знизилася у 2020 році в порівнянні з 2020 роком. Вийнятком стає тільки місто Київ, де кількість зросла. Не зважаючи на спад, ми всеодно бачимо, що "лідерами" з реєстрації шлюбів в Україні залишились Харківська, Дніпропетровська, Одеська, Львівська та Київська області.

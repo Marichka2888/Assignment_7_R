@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.24">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Mariia Sobchenko">
+
+<title>Assignment_7_Sobchenko_Mariia</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="Assignment_7_Sobchenko_Mariia_files/libs/clipboard/clipboard.min.js"></script>
+<script src="Assignment_7_Sobchenko_Mariia_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="Assignment_7_Sobchenko_Mariia_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="Assignment_7_Sobchenko_Mariia_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="Assignment_7_Sobchenko_Mariia_files/libs/quarto-html/popper.min.js"></script>
+<script src="Assignment_7_Sobchenko_Mariia_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="Assignment_7_Sobchenko_Mariia_files/libs/quarto-html/anchor.min.js"></script>
+<link href="Assignment_7_Sobchenko_Mariia_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="Assignment_7_Sobchenko_Mariia_files/libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="Assignment_7_Sobchenko_Mariia_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="Assignment_7_Sobchenko_Mariia_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="Assignment_7_Sobchenko_Mariia_files/libs/bootstrap/bootstrap-9e3ffae467580fdb927a41352e75a2e0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="Assignment_7_Sobchenko_Mariia.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Assignment_7_Sobchenko_Mariia</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Mariia Sobchenko </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="обраний-датасет---number-of-registered-marriages-from-ukrstat" class="level1">
+<h1>Обраний датасет - Number of registered marriages from Ukrstat</h1>
+<p>Датасет показує кількість зареєстрованих шлюбів в Україні по регіонах, вікових групах, статі та іншій класифікації. Дані зібрані з 1981 по 2001 роки.</p>
+<p><strong>Метою ого аналізу стало дослідження зміни кількості реєстрацій шлюбів з 2000 по 2020 роки.</strong></p>
+<section id="завантажуємо-необхідні-нам-пакети" class="level2">
+<h2 class="anchored" data-anchor-id="завантажуємо-необхідні-нам-пакети"><strong>1.Завантажуємо необхідні нам пакети</strong></h2>
+</section>
+<section id="досліджуємо-дані" class="level2">
+<h2 class="anchored" data-anchor-id="досліджуємо-дані">2. Досліджуємо дані</h2>
+<div class="cell">
+<div class="cell-output cell-output-stderr">
+<pre><code>Rows: 774 Columns: 46
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+chr (11): Indicator, Region, Age, Gender, Terrain type, Family status, Frequ...
+dbl (33): 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, ...
+lgl  (2): Confidentiality, Observation notes
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 774
+Columns: 46
+$ Indicator            &lt;chr&gt; "Number of registered marriages", "Number of regi…
+$ Region               &lt;chr&gt; "Vinnytska", "Vinnytska", "Volynska", "Dnipropetr…
+$ Age                  &lt;chr&gt; "Not applicable", "45-49 years old", "55-59 years…
+$ Gender               &lt;chr&gt; "Male", "Female", "Female", "Female", "Female", "…
+$ `Terrain type`       &lt;chr&gt; "Total", "Total", "Total", "Total", "Total", "Tot…
+$ `Family status`      &lt;chr&gt; "Never been married", "Total", "Total", "Never be…
+$ Frequency            &lt;chr&gt; "Annual", "Annual", "Annual", "Annual", "Annual",…
+$ `Unit of measure`    &lt;chr&gt; "Person", "Person", "Person", "Person", "Person",…
+$ Scaling              &lt;chr&gt; "Units", "Units", "Units", "Units", "Units", "Uni…
+$ `Decimals displayed` &lt;chr&gt; "Zero", "Zero", "Zero", "Zero", "Zero", "Zero", "…
+$ Confidentiality      &lt;lgl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…
+$ `Timeseries notes`   &lt;chr&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…
+$ `Observation notes`  &lt;lgl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…
+$ `1989`               &lt;dbl&gt; 14011, 258, 57, 28081, 1147, 270, 38783, 4749, 33…
+$ `1990`               &lt;dbl&gt; 14162, 238, 61, 27605, 1004, 306, 37466, 5187, 32…
+$ `1991`               &lt;dbl&gt; 14806, 217, 54, 28111, 907, 255, 37917, 5316, 323…
+$ `1992`               &lt;dbl&gt; 11474, 193, 47, 21371, 680, 209, 29278, 4470, 249…
+$ `1993`               &lt;dbl&gt; 12037, 205, 54, 24095, 752, 214, 33067, 4541, 281…
+$ `1994`               &lt;dbl&gt; 11899, 205, 53, 21678, 738, 168, 29833, 4310, 252…
+$ `1995`               &lt;dbl&gt; 12988, 242, 43, 23356, 834, 158, 31916, 4895, 271…
+$ `1996`               &lt;dbl&gt; 9889, 195, 41, 14883, 681, 135, 20779, 3706, 1749…
+$ `1997`               &lt;dbl&gt; 10379, 240, 37, 17721, 784, 135, 24908, 3926, 210…
+$ `1998`               &lt;dbl&gt; 9116, 221, 43, 15652, 764, 150, 22082, 3627, 1848…
+$ `1999`               &lt;dbl&gt; 10089, 223, 21, 17721, 883, 144, 24855, 4147, 209…
+$ `2000`               &lt;dbl&gt; 8005, 201, 28, 13398, 745, 150, 19069, 3403, 1623…
+$ `2001`               &lt;dbl&gt; 8622, 202, 35, 16088, 847, 170, 22632, 3755, 1955…
+$ `2002`               &lt;dbl&gt; 8980, 215, 28, 16832, 934, 184, 23508, 4035, 2037…
+$ `2003`               &lt;dbl&gt; 10369, 232, 32, 20333, 1160, 212, 28040, 4935, 24…
+$ `2004`               &lt;dbl&gt; 7584, 193, 28, 14353, 925, 164, 20151, 4020, 1775…
+$ `2005`               &lt;dbl&gt; 8864, 249, 33, 18202, 1108, 212, 25485, 4729, 226…
+$ `2006`               &lt;dbl&gt; 9888, 240, 34, 19881, 1162, 204, 27209, 5190, 242…
+$ `2007`               &lt;dbl&gt; 11844, 277, 36, 23458, 1439, 218, 31915, 6103, 28…
+$ `2008`               &lt;dbl&gt; 8849, 252, 40, 17052, 1201, 203, 23493, 4720, 208…
+$ `2009`               &lt;dbl&gt; 8676, 201, 40, 16683, 1261, 188, 23007, 4575, 201…
+$ `2010`               &lt;dbl&gt; 8574, 174, 31, 16038, 1315, 182, 22141, 4380, 193…
+$ `2011`               &lt;dbl&gt; 10018, 198, 32, 19301, 1413, 231, 26378, 4945, 23…
+$ `2012`               &lt;dbl&gt; 7597, 175, 26, 14562, 1293, 194, 20324, 4078, 179…
+$ `2013`               &lt;dbl&gt; 7918, 203, 23, 15897, 1419, 197, 22395, 4452, 196…
+$ `2014`               &lt;dbl&gt; 8356, 259, 35, 17594, 1475, 219, 25085, 4687, 218…
+$ `2015`               &lt;dbl&gt; 9110, 302, 49, 17926, 1525, 260, 25634, 4275, 223…
+$ `2016`               &lt;dbl&gt; 6306, 224, 43, 12371, 1189, 217, 18201, 3310, 162…
+$ `2017`               &lt;dbl&gt; 6906, 294, 44, 14001, 1317, 221, 21066, 3464, 189…
+$ `2018`               &lt;dbl&gt; 6362, 245, 46, 12297, 1284, 220, 19121, 3351, 171…
+$ `2019`               &lt;dbl&gt; 6644, 302, 60, 12625, 1316, 267, 20187, 3267, 180…
+$ `2020`               &lt;dbl&gt; 4314, 205, 41, 8402, 1006, 190, 13964, 2353, 1252…
+$ `2021`               &lt;dbl&gt; 5662, 327, 50, 11306, 1224, 274, 18577, 2977, 168…</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 46
+  Indicator         Region Age   Gender `Terrain type` `Family status` Frequency
+  &lt;chr&gt;             &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;  &lt;chr&gt;          &lt;chr&gt;           &lt;chr&gt;    
+1 Number of regist… Vinny… Not … Male   Total          Never been mar… Annual   
+2 Number of regist… Vinny… 45-4… Female Total          Total           Annual   
+3 Number of regist… Volyn… 55-5… Female Total          Total           Annual   
+4 Number of regist… Dnipr… Not … Female Total          Never been mar… Annual   
+5 Number of regist… Volyn… 25-2… Female Total          Total           Annual   
+6 Number of regist… Vinny… 50-5… Male   Total          Total           Annual   
+# ℹ 39 more variables: `Unit of measure` &lt;chr&gt;, Scaling &lt;chr&gt;,
+#   `Decimals displayed` &lt;chr&gt;, Confidentiality &lt;lgl&gt;,
+#   `Timeseries notes` &lt;chr&gt;, `Observation notes` &lt;lgl&gt;, `1989` &lt;dbl&gt;,
+#   `1990` &lt;dbl&gt;, `1991` &lt;dbl&gt;, `1992` &lt;dbl&gt;, `1993` &lt;dbl&gt;, `1994` &lt;dbl&gt;,
+#   `1995` &lt;dbl&gt;, `1996` &lt;dbl&gt;, `1997` &lt;dbl&gt;, `1998` &lt;dbl&gt;, `1999` &lt;dbl&gt;,
+#   `2000` &lt;dbl&gt;, `2001` &lt;dbl&gt;, `2002` &lt;dbl&gt;, `2003` &lt;dbl&gt;, `2004` &lt;dbl&gt;,
+#   `2005` &lt;dbl&gt;, `2006` &lt;dbl&gt;, `2007` &lt;dbl&gt;, `2008` &lt;dbl&gt;, `2009` &lt;dbl&gt;, …</code></pre>
+</div>
+</div>
+</section>
+<section id="використовуємо-ukraine_sf" class="level2">
+<h2 class="anchored" data-anchor-id="використовуємо-ukraine_sf">3. Використовуємо ukraine_sf</h2>
+</section>
+<section id="впорядковуємо-дані-для-мапи" class="level2">
+<h2 class="anchored" data-anchor-id="впорядковуємо-дані-для-мапи">4. Впорядковуємо дані для мапи</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Assignment_7_Sobchenko_Mariia_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Assignment_7_Sobchenko_Mariia_files/figure-html/unnamed-chunk-4-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Але для ефективного аналізу нам потрібно щоб межі оцінювання були однаковими.<br>
+Тому я переробила код, щоб цифри відповідали однаковим кольорам.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Assignment_7_Sobchenko_Mariia_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Assignment_7_Sobchenko_Mariia_files/figure-html/unnamed-chunk-5-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="висновок" class="level2">
+<h2 class="anchored" data-anchor-id="висновок">Висновок:</h2>
+<p>Кількість реєстрації шлюбів дуже знизилася у 2020 році в порівнянні з 2020 роком. Вийнятком стає тільки місто Київ, де кількість зросла. Не зважаючи на спад, ми всеодно бачимо, що “лідерами” з реєстрації шлюбів в Україні залишились Харківська, Дніпропетровська, Одеська, Львівська та Київська області.</p>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
